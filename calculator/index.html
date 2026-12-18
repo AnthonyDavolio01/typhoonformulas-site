@@ -43,6 +43,19 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
       .mix-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
       .mix-del{flex:0 0 28px;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:4px;background:white;color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
       .mix-del:hover,.mix-del:focus-visible{color:var(--blue);border-color:var(--blue)}
+      #ingredients,.blend,.ingredient-picker{scroll-margin-top:60px}
+      .mix-amount{flex-wrap:wrap;justify-content:flex-end;max-width:128px}
+      .mix-amount .amount-basis{flex:0 0 100%;text-align:right;font-size:12px}
+      .mix-name .serving-note a{font-weight:600;color:var(--blue);white-space:nowrap}
+      @media(max-width:540px){
+        .blend .mix-actions{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+        .blend .add-ing{grid-column:1/-1}
+        .blend .mix-link{font-size:12px;letter-spacing:0}
+      }
+      @media(max-width:600px){
+        .mix-head .mix-amount{max-width:none;justify-content:flex-start}
+        .mix-head .mix-amount .amount-basis{flex:0 1 auto;text-align:left}
+      }
       .mix-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:18px 0 8px}
       .add-ing,.mix-link{font:700 13px/1.3 Arial,sans-serif;letter-spacing:.04em;min-height:44px}
       .add-ing{padding:12px 18px;background:var(--blue);color:white;border-radius:3px}
@@ -58,8 +71,22 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
       .ingredient-option small{white-space:nowrap;color:var(--blue);font-weight:700}
       .ingredient-option:disabled{color:var(--muted);cursor:default}
       .ingredient-option:disabled small{color:inherit}
-      .mix-head label{flex:1;min-width:0;overflow-wrap:anywhere}
-      @media(max-width:440px){.mix-head{flex-wrap:wrap}.mix-head label{flex-basis:calc(100% - 42px)}.mix-amount{order:3}.mix-row small{font-size:12px}}
+      .mix-name{min-width:0;flex:1;overflow-wrap:anywhere}
+      .mix-name label{font-size:16px;line-height:1.3}
+      .mix-name .serving-note,.mix-name .serving-now{display:block;font:400 13px/1.4 Arial,sans-serif;margin-top:4px}
+      .mix-name .serving-now{color:var(--blue);font-weight:700}
+      .serving-note a{color:inherit;text-underline-offset:2px}
+      .serving-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
+      .serving-options select{width:auto;max-width:100%;margin:0;padding:8px}
+      .serving-options label{font-weight:600}
+      .reference-help{font-size:13px;color:var(--muted);line-height:1.5;margin:12px 0}
+      .reference-help summary{cursor:pointer;color:var(--blue);font-weight:600}
+      .mix-row:focus-within{border-color:var(--blue)}
+      .mix-head .mix-del{width:34px;height:34px;flex-basis:34px}
+      .mix-row input[type=range]{touch-action:pan-y}
+      @media(max-width:600px){.mix-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.mix-head .mix-name{grid-column:1/-1}.mix-head .mix-amount{order:0}.mix-head .mix-del{height:40px;width:40px}.mix-row .mix-amount input[type=number]{width:116px}}
+      @media print{.reference-help{display:none}.mix-name .serving-note a{text-decoration:none}.serving-options select{appearance:none;border:none}}
+
       .mix-amount{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:13px}
       .mix-row .mix-amount input[type=number]{width:98px;height:40px;margin:0;padding:6px;text-align:right;font-weight:600;color:var(--blue);cursor:text}
       .mix-row{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;scroll-margin-top:88px}
@@ -67,7 +94,7 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
       .mix-summary strong{color:var(--blue)}
       .mix-row input:invalid{outline:2px solid #a52821}
       .mix-row .print-weight{display:none}
-      @media print{.mix-actions,.ingredient-picker,.mix-amount,.mix-del{display:none!important}.mix-row .print-weight{display:inline}.mix-row{break-inside:avoid}}
+      @media print{.mix-actions,.ingredient-picker,.mix-amount,.mix-del{display:none!important}.mix-row .print-weight{display:inline;font-size:12px}.mix-head{display:flex}.mix-head .mix-name{flex:1}.calc-out{position:static}.mix-actions,.ingredient-picker{display:none!important}.mix-row{break-inside:avoid}}
       .mix-total,.repeat,.compact-price{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
       .mix-total strong,.repeat b{color:var(--blue);font-variant-numeric:tabular-nums}
       .mix-row input[type=range]{display:block;width:100%;height:28px;margin:3px 0;accent-color:var(--blue);cursor:pointer}
@@ -113,6 +140,13 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
           <section id="blend" class="blend" aria-label="Ingredient costs">
             <h3>Build your formula</h3>
             <p class="hint" id="basis"></p>
+            <div class="serving-options" id="portionRow">
+              <label for="portion" id="portionLabel">Capsules per serving</label>
+              <select id="portion"></select>
+            </div>
+            <details class="reference-help"><summary>About serving references</summary>
+              Linked notes show published adult amounts for the stated ingredient or preparation. Daily amounts may span multiple servings. Study and product examples are for comparison only. Raw material weight can differ from active content. Slider limits control the estimate and do not establish safe doses.
+            </details>
             <div class="mix-actions">
               <button type="button" class="add-ing" id="addIngredient" aria-expanded="false" aria-controls="ingredientPicker">+ ADD INGREDIENT</button>
               <button type="button" class="mix-link" id="clearMix">Start from scratch</button>
@@ -179,7 +213,7 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
     </div>
 
     <div class="note" style="margin-top:24px">
-      <p style="margin:0 0 8px"><strong>How to read this.</strong> Ingredient costs use the weight in each finished unit multiplied by example prices per kilogram. The base covers processing and the rest of the blend. Volume adjusts processing costs, while ingredient rates stay fixed. Stock formulas include ingredients at a fixed recipe. Setup covers development, samples and design. Each run includes testing per 2,500 units or part thereof, plus freight at 5% of manufacturing and ingredients.</p>
+      <p style="margin:0 0 8px"><strong>How to read this.</strong> Add ingredients and enter the raw weight per capsule, softgel, powder serving or liquid bottle. Changing serving size only changes the serving breakdown. Ingredient costs use the total weight in each finished unit multiplied by an estimated price per kilogram. The base covers processing and the rest of the blend. Volume adjusts processing costs, while ingredient rates stay fixed. Stock formulas include ingredients at a fixed recipe. Setup covers development, samples and design. Each run includes testing per 2,500 units or part thereof, plus freight at 5% of manufacturing and ingredients.</p>
       <p style="margin:0"><strong>Excluded costs include</strong> your retail marketing spend, payment processing fees, and fulfillment per order (quoted by Quick Patriot). Your real quote replaces every line above with supplier numbers.</p>
     </div>
   </div>
@@ -351,16 +385,77 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
   const trim = v => String(Number(Number(v).toFixed(4)));
   const weight = (recipe, mg) => !mg ? '0 mg' : mg < 1 ? trim(mg * 1000) + ' mcg' :
     (recipe.grams && mg >= 1000 ? trim(mg / 1000) + ' g' : trim(mg) + ' mg');
+  // Keep published amounts separate from example rates, weights and slider limits.
+  const hc = 'https://webprod.hc-sc.gc.ca/nhpid-bdipsn/';
+  const nih = 'https://ods.od.nih.gov/factsheets/';
+  const references = {
+    workout: hc+'atReq?atid=workout.supplements.entrainement',
+    cognitive: hc+'atReq?atid=fonc.cognitive.func&wbdisable=false',
+    sleep: hc+'atReq?atid=melatonin.oral2&lang=eng&wbdisable=true',
+    taurine: hc+'dbImages/mono_taurine_english.pdf',
+    coq10: hc+'dbImages/mono_coenzyme-q10_english.pdf',
+    omega: nih+'Omega3FattyAcids-HealthProfessional/',
+    b12: nih+'VitaminB12-HealthProfessional/',
+    selenium: nih+'Selenium-HealthProfessional/',
+    ash: nih+'Ashwagandha-HealthProfessional/',
+    minerals: hc+'atReq?atid=multi_vitmin_suppl&lang=eng'
+  };
+  const servingRefs = {
+    caffeine: ['workout','100&ndash;200 mg per single dose, all sources combined'],
+    'l-theanine': ['cognitive','200&ndash;250 mg/day for relaxation'],
+    gaba: ['cognitive','Up to 750 mg per single dose for relaxation'],
+    citicoline: ['cognitive','250&ndash;1,000 mg/day for attention, up to 500 mg per dose'],
+    bacopa: ['cognitive','300 mg/day for extract with 40&ndash;55% bacosides'],
+    phosphatidylserine: ['cognitive','300 mg/day in the memory monograph'],
+    melatonin: ['sleep','0.1&ndash;10 mg/day for sleep, adult monograph'],
+    'yerba-mate': ['cognitive','Check caffeine content from all sources'],
+    creatine: ['workout','3&ndash;5 g/day without a loading phase'],
+    'l-citrulline': ['workout','Up to 3 g per single dose'],
+    glycine: ['workout','160&ndash;1,800 mg/day in workout formulas'],
+    taurine: ['taurine','1.5&ndash;3 g/day in the adult monograph'],
+    coq10: ['coq10','30&ndash;300 mg/day for cardiovascular support'],
+    'vitamin-b12': ['b12','Multivitamin example &middot; 5&ndash;25 mcg of B12'],
+    selenium: ['selenium','Combination products &middot; 50&ndash;200 mcg of selenium'],
+    'fish-oil': ['omega','Typical example &middot; 1 g oil with 180 mg EPA and 120 mg DHA'],
+    'algal-oil': ['omega','Typical products &middot; 100&ndash;300 mg DHA, not total oil'],
+    ashwagandha: ['ash','KSM-66 studies &middot; 250&ndash;600 mg/day'],
+    'magnesium-glycinate': ['minerals','Confirm elemental magnesium per serving'],
+    'lemon-balm': [null,'Extract ratio needed for a serving range'],
+    'ginger-extract': [null,'Extract ratio needed for a serving range'],
+    'lemon-extract': [null,'Extract ratio needed for a serving range']
+  };
+  function servingNote(item){
+    const ref = servingRefs[item.id];
+    if (ref && ref[0]) return ref[1]+' <a target="_blank" rel="noopener noreferrer" aria-label="Source for '+esc(item.name)+'" href="'+esc(references[ref[0]])+'">Source &#8599;</a>';
+    if (ref) return ref[1];
+    if (item.group === 'Sweeteners & flavors') return 'Adjust to taste and flavor strength';
+    if (item.group === 'Oils, bases & excipients') return 'Amount depends on the finished formula';
+    if (item.group === 'Mushrooms & botanicals') return 'Serving range depends on preparation and potency';
+    if (item.group === 'Vitamins & minerals') return 'Confirm active content and ingredient form';
+    return 'Serving range requires formulation review';
+  }
+  const portions = {capsule:1, softgel:1, powder:1, liquid:30};
+  function showPortions(key){
+    $('portionRow').hidden = key === 'powder';
+    const liquid = key === 'liquid';
+    $('portionLabel').textContent = liquid ? 'Servings per bottle' : FMT[key].name.replace(/^./,c=>c.toUpperCase())+' per serving';
+    $('portion').innerHTML = (liquid ? [1,10,15,20,30,60] : [1,2,3,4,5,6]).map(n =>
+      '<option value="'+n+'">'+n+'</option>').join('');
+    $('portion').value = portions[key];
+  }
   function showRecipe(){
+    showPortions($('fmt').value);
     const key = $('fmt').value, recipe = recipes[key], mix = getMix(key);
     $('basis').textContent = 'Amounts ' + recipe.basis + '. Drag a slider or enter an exact weight. New ingredients start at zero.';
+    const amountBasis = {capsule:'per capsule',softgel:'per softgel',powder:'per serving',liquid:'per bottle'}[key];
     $('ingredients').innerHTML = mix.map((e,i) => {
       const name = esc(LIB_BY_ID[e.id].name);
-      return '<div class="mix-row"><div class="mix-head"><label for="amount'+i+'">' + name + '</label>' +
+      return '<div class="mix-row"><div class="mix-head"><div class="mix-name"><label for="amount'+i+'">' + name + '</label>' +
+        '<small class="serving-now" id="serving'+i+'"></small><small class="serving-note" id="ref'+i+'">'+servingNote(LIB_BY_ID[e.id])+'</small></div>' +
         '<span class="print-weight" id="weight'+i+'"></span>' +
-        '<div class="mix-amount"><input type="number" inputmode="decimal" id="amount'+i+'" min="0" step="any" value="'+e.mg+'" aria-label="'+name+' in milligrams"> mg</div>' +
+        '<div class="mix-amount"><input type="number" inputmode="decimal" id="amount'+i+'" aria-describedby="serving'+i+' ref'+i+'" min="0" step="any" value="'+e.mg+'" aria-label="'+name+' in milligrams '+amountBasis+'"> mg <span class="amount-basis">'+amountBasis+'</span></div>' +
         '<button type="button" class="mix-del" data-del="'+i+'" aria-label="Remove '+name+'">&times;</button></div>' +
-        '<input type="range" id="mix'+i+'" aria-label="'+name+'" min="0" max="'+e.max+'" step="any" value="'+e.mg+'">' +
+        '<input type="range" id="mix'+i+'" aria-describedby="serving'+i+' ref'+i+'" aria-label="'+name+'" min="0" max="'+e.max+'" step="any" value="'+e.mg+'">' +
         '<small>$' + e.rate + '/kg &middot; <span id="line'+i+'"></span></small></div>';
     }).join('');
     mix.forEach((e,i) => {
@@ -438,6 +533,7 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
     setPicker(false);
     showRecipe();
     render();
+    $('ingredients').scrollIntoView?.({block:'start'});
     $('amount0').focus();
     $('amount0').select();
   }
@@ -519,7 +615,9 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
     const mix = getMix(s.fmt);
     mix.forEach((e,i) => {
       const label = weight(recipe, e.mg);
-      $('weight'+i).textContent = label;
+      const portionMg = s.fmt === 'liquid' ? e.mg / portions.liquid : e.mg * portions[s.fmt];
+      $('serving'+i).textContent = weight(recipe, portionMg) + ' per serving';
+      $('weight'+i).textContent = label + ' ' + recipe.basis.split(' \u00b7 ')[0];
       $('mix'+i).setAttribute('aria-valuetext', label);
       const lineCost = cost(recipe,[e]);
       $('line'+i).textContent = (lineCost > 0 && lineCost < 0.01 ? '< $0.01' : money(lineCost)) + ' / unit, ' + money(lineCost * s.units) + ' per run';
@@ -623,8 +721,13 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
     setPicker(false); showRecipe(); render();
   });
   $('formula').addEventListener('change', () => setPicker(false));
+  $('portion').addEventListener('change', () => {
+    portions[$('fmt').value] = Number($('portion').value);
+    render();
+  });
   $('printBtn').addEventListener('click', function(){ window.print(); });
   $('resetBtn').addEventListener('click', function(){
+    Object.assign(portions,{capsule:1,softgel:1,powder:1,liquid:30});
     Object.keys(mixes).forEach(key => delete mixes[key]);
     $('fmt').value='capsule'; $('formula').value='custom'; $('label').value='studio'; $('retail').value='39.95';
     $('unitsRange').value='1000';
@@ -635,7 +738,7 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
     render();
   });
   const preset = new URLSearchParams(location.search).get('format');
-  const selected = Object.keys(FMT).find(k => FMT[k].name === preset?.toLowerCase() || k+'s' === preset?.toLowerCase());
+  const selected = Object.keys(FMT).find(k => FMT[k].name === preset?.toLowerCase() || k === preset?.toLowerCase() || k+'s' === preset?.toLowerCase());
   if (selected) $('fmt').value = selected;
   showRecipe();
   render();
