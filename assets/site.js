@@ -19,33 +19,53 @@ if (form) {
   const preset = new URLSearchParams(location.search).get('format');
   if ([...format.options].some(option => option.value === preset)) format.value = preset;
   const note = form.querySelector('[role=status]');
-  const fallback = form.querySelector('[readonly]');
-  const email = document.querySelector('.contact a').textContent;
-  const brief = () => [...new FormData(form)].map(([key,value]) =>
-    key[0].toUpperCase() + key.slice(1) + ': ' + value.trim()).join('\n');
-  form.oninput = () => {
-    fallback.hidden = true;
-    details.setCustomValidity(details.value.trim() ? '' : 'Enter your project details.');
-    note.textContent = 'Review and send in your email app, or copy the brief into webmail.';
-  };
-  form.onsubmit = event => {
+  const button = form.querySelector('button[type=submit]');
+  const confirmation = document.querySelector('#brief-sent');
+  const fields = Array.from(form.elements);
+  const endpoint = new URL(form.action);
+  endpoint.pathname = '/ajax' + endpoint.pathname;
+  let pending = false;
+  const validate = () => details.setCustomValidity(details.value.trim() ? '' : 'Enter your project details.');
+  details.addEventListener('input', validate);
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    note.textContent = 'Send the draft in your email app. If nothing opened, copy your brief and email ' + email;
-    location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Project inquiry – ' + service.value)
-      + '&body=' + encodeURIComponent(brief());
-  };
-  document.querySelector('#copy').onclick = async () => {
-    if (!form.reportValidity()) return;
+    if (pending || form.hidden) return;
+    validate();
+    if (!form.reportValidity() || form.elements._honey.value) return;
+    const data = new FormData(form);
+    pending = true;
+    fields.forEach(field => field.disabled = true);
+    form.setAttribute('aria-busy', 'true');
+    button.textContent = 'Sending…';
+    note.textContent = '';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
-      await navigator.clipboard.writeText(brief());
-      note.textContent = 'Brief copied. Email it to ' + email;
+      const response = await fetch(endpoint, {
+        method: 'POST', headers: { Accept: 'application/json' },
+        body: data, signal: controller.signal, credentials: 'omit'
+      });
+      const result = await response.json();
+      if (!response.ok || ![true, 'true'].includes(result.success) ||
+          /activat|confirm your email|captcha/i.test(result.message || '')) {
+        throw new Error('Submission unconfirmed');
+      }
+      document.querySelector('#reply-address').textContent = data.get('email');
+      form.reset();
+      form.hidden = true;
+      confirmation.hidden = false;
+      confirmation.focus();
     } catch {
-      fallback.value = brief();
-      fallback.hidden = false;
-      fallback.select();
-      note.textContent = 'Copy the selected text and email it to ' + email;
+      note.textContent = 'We couldn’t confirm your submission. Your details are still here. Please retry or email ' +
+        endpoint.pathname.split('/').pop() + ' directly.';
+    } finally {
+      clearTimeout(timeout);
+      pending = false;
+      fields.forEach(field => field.disabled = false);
+      form.removeAttribute('aria-busy');
+      button.textContent = 'Send inquiry';
     }
-  };
+  });
 }
 
 if (/^\/process\/?$/i.test(location.pathname) && location.pathname !== '/process/') {

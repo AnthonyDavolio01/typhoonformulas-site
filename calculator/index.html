@@ -16,8 +16,8 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20aria-hidden%3D%22true%22%20viewBox%3D%220%200%20100%20106%22%20width%3D%2254%22%20height%3D%2257%22%20fill%3D%22royalblue%22%3E%0A%3Cpath%20d%3D%22M50%201%2075%208%2068%2012%2051%209%2030%2015%2038%209%2024%2011ZM50%2012%2063%2016%2050%2028%2037%2016Z%22/%3E%0A%3Cpath%20id%3D%22mane%22%20d%3D%22M31%2013%2016%2013%205%2027%2012%2025%201%2046%2010%2041%203%2064%2013%2058%2011%2075%2028%2091%2020%2066%2032%2082%2027%2062%2016%2048%2021%2031%2030%2024%2018%2028%2019%2021%2031%2022%2040%2030%2049%2032%2035%2019%2024%2018ZM24%2034%2033%2028%2044%2036%2042%2051%2038%2040%2027%2038%2034%2044%2039%2044%2033%2053%2025%2058%2020%2046%2027%2049%2024%2042ZM44%2043%2047%2039%2048%2052%2038%2059%2035%2067%2030%2063%2034%2056ZM30%2071%2040%2079%2050%2085%2050%20105%2036%2094ZM41%2065%2049%2062%2049%2069%2040%2073%2037%2071Z%22/%3E%0A%3Cuse%20href%3D%22%23mane%22%20transform%3D%22translate%28100%29%20scale%28-1%201%29%22/%3E%0A%3Cpath%20d%3D%22M41%2057%2050%2054%2059%2057%2050%2065ZM41%2076%2050%2072%2059%2076%2050%2081Z%22/%3E%0A%3C/svg%3E">
 <link rel="preload" href="/assets/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=6">
-<link rel="stylesheet" href="/assets/brand.css?v=6">
+<link rel="stylesheet" href="/assets/style.css?v=7">
+<link rel="stylesheet" href="/assets/brand.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,10 +27,10 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
 <use href="#mane" transform="translate(100) scale(-1 1)"/>
 <path d="M41 57 50 54 59 57 50 65ZM41 76 50 72 59 76 50 81Z"/>
 </svg><span>CGS</span></a>
-<nav id="menu" aria-label="Primary"><a href="/services/">Services</a><a href="/process/">Process</a><a href="/portfolio/">Portfolio</a><a href="/calculator/" aria-current="page">Build a supplement</a><a href="/about/">About</a></nav>
+<nav id="menu" aria-label="Primary"><a href="/services/">Services</a><a href="/portfolio/">Portfolio</a><a href="/calculator/" aria-current="page">Build a supplement</a><a href="/about/">About</a></nav>
 <a class="btn" href="/contact/">Start a project</a>
 <button class="toggle" aria-controls="menu" aria-expanded="false">Menu</button></div></header>
-<main id="main"><section class="page-head wrap"><p class="kicker">CGS</p><h1>Build a supplement</h1><p class="lead">Adjust ingredient amounts and order size to compare your first batch with repeat orders.</p></section><section class="section">
+<main id="main"><section class="page-head wrap"><p class="kicker">CGS</p><h1>Build a supplement</h1><p class="lead">Start with an example or build your own blend. See how each ingredient changes your cost per unit and total production budget.</p></section><section class="section">
   <div class="wrap">
     <style>
       .page-head.wrap{padding-block:38px}
@@ -40,11 +40,38 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
       .blend{margin-block:26px;border-block:1px solid var(--line);padding-block:22px}
       .blend h3{font-size:22px}
       .blend .hint{margin:8px 0}
-      .mix-row{margin-top:16px}
-      .mix-row label,.mix-total,.repeat,.compact-price{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-      .mix-row label span,.mix-total strong,.repeat b{color:var(--blue);font-variant-numeric:tabular-nums}
-      .mix-row input{display:block;width:100%;height:28px;margin:3px 0;accent-color:var(--blue);cursor:pointer}
-      .mix-row small{color:var(--muted)}
+      .mix-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+      .mix-del{flex:0 0 28px;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:4px;background:white;color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
+      .mix-del:hover,.mix-del:focus-visible{color:var(--blue);border-color:var(--blue)}
+      .mix-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:18px 0 8px}
+      .add-ing,.mix-link{font:700 13px/1.3 Arial,sans-serif;letter-spacing:.04em;min-height:44px}
+      .add-ing{padding:12px 18px;background:var(--blue);color:white;border-radius:3px}
+      .add-ing:hover,.add-ing[aria-expanded=true]{background:var(--ink)}
+      .mix-link{color:var(--blue);padding:0}
+      .mix-link:hover{text-decoration:underline}
+      .ingredient-picker{border:1px solid #adbed2;padding:12px;background:white;border-radius:4px;box-shadow:0 8px 22px #0e264810}
+      .ingredient-picker input[type=search]{margin:0}
+      #ingredientSelect{max-height:min(340px,42vh);overflow:auto;overscroll-behavior:contain;margin-top:6px}
+      .group-name{color:var(--blue);background:var(--ice);font:700 11px/1.4 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:9px}
+      .ingredient-option{display:flex;width:100%;justify-content:space-between;align-items:center;padding:11px 9px;gap:8px;font-size:14px;text-align:left;min-height:44px;border-bottom:1px solid var(--line)}
+      .ingredient-option:hover,.ingredient-option:focus-visible{background:var(--ice);outline-offset:-2px}
+      .ingredient-option small{white-space:nowrap;color:var(--blue);font-weight:700}
+      .ingredient-option:disabled{color:var(--muted);cursor:default}
+      .ingredient-option:disabled small{color:inherit}
+      .mix-head label{flex:1;min-width:0;overflow-wrap:anywhere}
+      @media(max-width:440px){.mix-head{flex-wrap:wrap}.mix-head label{flex-basis:calc(100% - 42px)}.mix-amount{order:3}.mix-row small{font-size:12px}}
+      .mix-amount{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:13px}
+      .mix-row .mix-amount input[type=number]{width:98px;height:40px;margin:0;padding:6px;text-align:right;font-weight:600;color:var(--blue);cursor:text}
+      .mix-row{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;scroll-margin-top:88px}
+      .mix-summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+      .mix-summary strong{color:var(--blue)}
+      .mix-row input:invalid{outline:2px solid #a52821}
+      .mix-row .print-weight{display:none}
+      @media print{.mix-actions,.ingredient-picker,.mix-amount,.mix-del{display:none!important}.mix-row .print-weight{display:inline}.mix-row{break-inside:avoid}}
+      .mix-total,.repeat,.compact-price{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+      .mix-total strong,.repeat b{color:var(--blue);font-variant-numeric:tabular-nums}
+      .mix-row input[type=range]{display:block;width:100%;height:28px;margin:3px 0;accent-color:var(--blue);cursor:pointer}
+      .mix-row small{color:var(--muted);font-variant-numeric:tabular-nums}
       .mix-total,.repeat{background:var(--ice);padding:12px 14px;border-radius:5px;margin-top:16px;font-size:14px}
       .repeat{background:white;flex-wrap:wrap}
       .repeat b{font-size:20px}
@@ -86,9 +113,20 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
           <section id="blend" class="blend" aria-label="Ingredient costs">
             <h3>Build your formula</h3>
             <p class="hint" id="basis"></p>
+            <div class="mix-actions">
+              <button type="button" class="add-ing" id="addIngredient" aria-expanded="false" aria-controls="ingredientPicker">+ ADD INGREDIENT</button>
+              <button type="button" class="mix-link" id="clearMix">Start from scratch</button>
+              <button type="button" class="mix-link" id="exampleMix">Load example</button>
+            </div>
+            <div class="ingredient-picker" id="ingredientPicker" hidden>
+              <input type="search" id="ingredientSearch" autocomplete="off" placeholder="Search ingredients or categories" aria-label="Search ingredients" aria-controls="ingredientSelect">
+              <div id="ingredientSelect" role="group" aria-label="Ingredient catalog"></div>
+            </div>
+            <div class="mix-summary"><span id="ingredientCount"></span><strong id="mixWeight"></strong></div>
+            <p class="hint" id="emptyMix" hidden>Base production costs only. Set an ingredient weight to include it in the estimate.</p>
             <div id="ingredients"></div>
             <div class="mix-total"><span>Ingredients per unit</span><strong id="materialCost"></strong></div>
-            <p class="hint">Example pricing only. These amounts model costs. CGS reviews formula suitability and fill capacity before quoting.</p>
+            <p class="hint">For cost planning only. Amounts are raw material weights, not dosing guidance. CGS confirms availability, compatibility and fill capacity before quoting.</p>
           </section>
           <label for="unitsRange">Run size <b><span id="unitsVal">1,000</span> units</b></label>
           <div class="seg" role="group" aria-label="Run size presets">
@@ -153,45 +191,255 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
     powder:  {name:'powder',   base:7.40, pack:1.85},
     liquid:  {name:'liquid',   base:5.60, pack:1.55}
   };
-  // Example inputs only. Each row is [material, default mg, max mg, step mg, USD/kg].
+  // Ingredient estimating catalog: [id, name, group, USD/kg, slider max mg, step mg].
+  // Example rates and slider ranges. New selections start at zero.
+  var LIB_RAW = [
+    // Vitamins & minerals
+    ['magnesium-glycinate','Magnesium glycinate','Vitamins & minerals',32,250,10],
+    ['zinc','Zinc','Vitamins & minerals',25,30,5],
+    ['copper','Copper','Vitamins & minerals',30,2,0.5],
+    ['boron','Boron','Vitamins & minerals',40,6,1],
+    ['selenium','Selenium','Vitamins & minerals',35,0.4,0.05],
+    ['vitamin-d3','Vitamin D3','Vitamins & minerals',60,0.05,0.005],
+    ['niacin','Niacin','Vitamins & minerals',20,50,5],
+    ['vitamin-b12','Vitamin B12 (methylcobalamin)','Vitamins & minerals',90,0.006,0.001],
+    ['potassium','Potassium (electrolyte)','Vitamins & minerals',12,300,25],
+    ['sodium-bicarbonate','Sodium bicarbonate','Vitamins & minerals',3,1000,50],
+    ['vitamin-b6','Vitamin B6','Vitamins & minerals',55,50,0.1],
+    ['coq10','Coenzyme Q10 (CoQ10)','Oils, bases & excipients',260,300,1],
+    // Amino acids & nootropics
+    ['l-theanine','L-theanine','Amino acids & nootropics',85,150,10],
+    ['gaba','GABA','Amino acids & nootropics',45,500,50],
+    ['melatonin','Melatonin','Amino acids & nootropics',120,5,1],
+    ['alpha-gpc','Alpha-GPC','Amino acids & nootropics',180,300,50],
+    ['bacopa','Bacopa monnieri','Amino acids & nootropics',60,300,50],
+    ['theobromine','Theobromine','Amino acids & nootropics',40,100,10],
+    ['huperzine-a','Huperzine A','Amino acids & nootropics',400,0.1,0.05],
+    ['phosphatidylserine','Phosphatidylserine','Amino acids & nootropics',120,300,50],
+    ['yerba-mate','Yerba mate','Amino acids & nootropics',25,200,50],
+    ['tongkat-ali','Tongkat ali (LJ100)','Amino acids & nootropics',220,300,50],
+    ['maca-root','Maca root','Amino acids & nootropics',40,1000,100],
+    ['horny-goat-weed','Horny goat weed','Amino acids & nootropics',35,300,50],
+    ['caffeine','Caffeine','Amino acids & nootropics',25,300,25],
+    ['citicoline','Citicoline (CDP-choline)','Amino acids & nootropics',250,250,50],
+    ['l-carnitine','L-carnitine L-tartrate','Amino acids & nootropics',45,2000,250],
+    ['agmatine','Agmatine sulfate','Amino acids & nootropics',120,1000,250],
+    ['taurine','Taurine','Amino acids & nootropics',14,2000,100],
+    ['glycine','Glycine','Amino acids & nootropics',14,100,10],
+    ['creatine','Creatine monohydrate','Amino acids & nootropics',18,2000,250],
+    ['l-citrulline','L-citrulline','Amino acids & nootropics',24,1500,125],
+    ['tryptophan','L-tryptophan','Amino acids & nootropics',38,1000,5],
+    // Mushrooms & botanicals
+    ['chamomile','Chamomile extract','Mushrooms & botanicals',55,500,5],
+    ['hops','Hops extract','Mushrooms & botanicals',70,500,5],
+    ['valerian','Valerian root','Mushrooms & botanicals',50,500,5],
+    ['tribulus','Tribulus terrestris','Mushrooms & botanicals',45,500,5],
+    ['lions-mane',"Lion's mane extract",'Mushrooms & botanicals',120,600,50],
+    ['reishi','Reishi extract','Mushrooms & botanicals',110,600,50],
+    ['cordyceps','Cordyceps extract','Mushrooms & botanicals',140,600,50],
+    ['golden-root','Golden root (Rhodiola rosea)','Mushrooms & botanicals',130,600,50],
+    ['maidenhair','Maidenhair (Ginkgo biloba)','Mushrooms & botanicals',90,400,50],
+    ['ashwagandha','Ashwagandha (KSM-66)','Mushrooms & botanicals',60,600,50],
+    ['chaga','Chaga extract','Mushrooms & botanicals',100,600,50],
+    ['maitake','Maitake mushroom','Mushrooms & botanicals',80,400,50],
+    ['shiitake','Shiitake mushroom','Mushrooms & botanicals',70,400,50],
+    ['milk-thistle','Milk thistle','Mushrooms & botanicals',35,400,50],
+    ['turmeric','Turmeric','Mushrooms & botanicals',30,600,50],
+    ['astragalus','Astragalus','Mushrooms & botanicals',40,600,50],
+    ['codonopsis','Codonopsis','Mushrooms & botanicals',50,600,50],
+    ['lemon-balm','Lemon balm extract','Mushrooms & botanicals',65,100,10],
+    ['milky-oat','Milky oat tops','Mushrooms & botanicals',28,400,50],
+    ['skullcap','Skullcap','Mushrooms & botanicals',35,400,50],
+    ['st-johns-wort',"St. John's wort",'Mushrooms & botanicals',25,400,50],
+    ['catnip','Catnip','Mushrooms & botanicals',20,400,50],
+    ['motherwort','Motherwort','Mushrooms & botanicals',30,400,50],
+    ['elecampane','Elecampane','Mushrooms & botanicals',30,400,50],
+    ['mullein','Mullein','Mushrooms & botanicals',25,400,50],
+    ['osha','Osha','Mushrooms & botanicals',60,300,50],
+    ['yerba-mansa','Yerba mansa','Mushrooms & botanicals',40,400,50],
+    ['dandelion','Dandelion','Mushrooms & botanicals',20,400,50],
+    ['licorice','Licorice','Mushrooms & botanicals',25,400,50],
+    ['yerba-santa','Yerba santa','Mushrooms & botanicals',35,400,50],
+    ['lobelia','Lobelia','Mushrooms & botanicals',30,200,25],
+    ['propolis','Propolis','Mushrooms & botanicals',60,400,50],
+    ['red-root','Red root','Mushrooms & botanicals',35,400,50],
+    ['usnea','Usnea lichen','Mushrooms & botanicals',35,300,50],
+    ['rosehips','Rosehips','Mushrooms & botanicals',20,400,50],
+    ['echinacea','Echinacea','Mushrooms & botanicals',25,400,50],
+    ['hawthorn','Hawthorn berry','Mushrooms & botanicals',25,400,50],
+    ['linden','Linden','Mushrooms & botanicals',20,400,50],
+    ['celery-seed','Celery seed','Mushrooms & botanicals',20,300,50],
+    ['yarrow','Yarrow','Mushrooms & botanicals',25,300,50],
+    ['peppermint','Peppermint','Mushrooms & botanicals',22,300,50],
+    ['elderberry','Elderberry','Mushrooms & botanicals',35,600,50],
+    ['cardamom','Cardamom','Mushrooms & botanicals',30,300,50],
+    ['coltsfoot','Coltsfoot','Mushrooms & botanicals',25,300,50],
+    ['marshmallow-root','Marshmallow root','Mushrooms & botanicals',25,400,50],
+    ['ginger-extract','Ginger extract','Mushrooms & botanicals',90,250,25],
+    ['lemon-extract','Lemon extract','Mushrooms & botanicals',110,150,25],
+    // Oils, bases & excipients
+    ['fish-oil','Fish oil','Oils, bases & excipients',32,500,25],
+    ['algal-oil','Algal oil','Oils, bases & excipients',95,200,25],
+    ['mct-oil','MCT oil','Oils, bases & excipients',18,200,25],
+    ['sunflower-lecithin','Sunflower lecithin','Oils, bases & excipients',24,100,10],
+    ['vegetable-glycerin','Vegetable glycerin','Oils, bases & excipients',9,1250,50],
+    ['rice-flour','Rice flour','Oils, bases & excipients',4,400,50],
+    ['magnesium-stearate','Magnesium stearate','Oils, bases & excipients',8,50,5],
+    ['bovine-gelatin','Bovine gelatin','Oils, bases & excipients',12,500,50],
+    ['distilled-water','Distilled water','Oils, bases & excipients',1,4000,500],
+    ['organic-alcohol','Organic alcohol','Oils, bases & excipients',4,4000,500],
+    ['honey','Honey','Oils, bases & excipients',6,2000,250],
+    ['coconut-oil','Coconut oil','Oils, bases & excipients',7,1000,100],
+    ['hyaluronic-acid','Hyaluronic acid','Oils, bases & excipients',180,150,25],
+    ['vitamin-e','Vitamin E','Oils, bases & excipients',45,150,25],
+    // Oral care & topicals
+    ['activated-charcoal','Activated charcoal','Oral care & topicals',15,150,25],
+    ['peppermint-oil','Peppermint oil','Oral care & topicals',60,30,5],
+    ['cornmint-oil','Cornmint oil','Oral care & topicals',45,30,5],
+    ['silica','Silica','Oral care & topicals',18,150,25],
+    ['calcium-carbonate','Calcium carbonate','Oral care & topicals',3,300,25],
+    ['iodine-eddi','Iodine (EDDI)','Oral care & topicals',90,15,1],
+    ['tea-tree-oil','Tea tree oil','Oral care & topicals',55,30,5],
+    ['xylitol','Xylitol','Oral care & topicals',6,600,50],
+    ['nano-silver','Nano silver (SilverSol)','Oral care & topicals',600,15,1],
+    ['triethanolamine','Triethanolamine','Oral care & topicals',15,60,5],
+    ['carbomer','Carbomer','Oral care & topicals',40,150,25],
+    // Sweeteners & flavors
+    ['natural-flavor','Natural flavor','Sweeteners & flavors',55,150,25],
+    ['stevia-extract','Stevia extract','Sweeteners & flavors',120,75,5],
+    ['monk-fruit-extract','Monk fruit extract','Sweeteners & flavors',180,75,5],
+    ['pomegranate-powder','Pomegranate powder','Sweeteners & flavors',25,900,100],
+    ['hibiscus-powder','Hibiscus powder','Sweeteners & flavors',14,600,50],
+    ['acai-powder','Açaí powder','Sweeteners & flavors',30,600,50],
+    ['citric-acid','Citric acid','Sweeteners & flavors',4,900,50],
+    ['almond-extract','Almond extract','Sweeteners & flavors',40,75,5],
+    ['cherry-flavor','Cherry flavor','Sweeteners & flavors',30,150,25],
+    ['orange-flavor','Orange flavor','Sweeteners & flavors',30,150,25],
+    ['bubblegum-flavor','Bubblegum flavor','Sweeteners & flavors',35,150,25],
+    ['lavender-oil','Lavender essential oil','Sweeteners & flavors',75,75,5],
+    ['grapefruit-oil','Grapefruit oil','Sweeteners & flavors',50,75,5]
+  ];
+  var GROUPS = ['Vitamins & minerals','Amino acids & nootropics','Mushrooms & botanicals','Oils, bases & excipients','Oral care & topicals','Sweeteners & flavors'];
+  var LIB = LIB_RAW.map(function(r){ return {id:r[0], name:r[1], group:r[2], rate:r[3], max:r[4], step:r[5]}; });
+  var LIB_BY_ID = {};
+  LIB.forEach(function(it){ LIB_BY_ID[it.id] = it; });
+  // Example inputs only. Each default row is [id, default mg, max mg, step mg, USD/kg].
   // All calculations use mg. Display powders and liquids in grams.
   const recipes = {
-    capsule: {count:60, basis:'per capsule · 60 capsules per bottle', rows:[
-      ['Magnesium glycinate',200,250,10,32], ['L-theanine',100,150,10,85],
-      ['Lemon balm extract',50,100,10,65], ['Glycine',50,100,10,14]
+    capsule: {count:60, basis:'per capsule · 60 capsules per bottle', defaults:[
+      ['magnesium-glycinate',200,250,10,32], ['l-theanine',100,150,10,85],
+      ['lemon-balm',50,100,10,65], ['glycine',50,100,10,14]
     ]},
-    softgel: {count:60, basis:'per softgel · 60 softgels per bottle', rows:[
-      ['Fish oil',400,500,25,32], ['Algal oil',100,200,25,95],
-      ['MCT oil',100,200,25,18], ['Sunflower lecithin',50,100,10,24]
+    softgel: {count:60, basis:'per softgel · 60 softgels per bottle', defaults:[
+      ['fish-oil',400,500,25,32], ['algal-oil',100,200,25,95],
+      ['mct-oil',100,200,25,18], ['sunflower-lecithin',50,100,10,24]
     ]},
-    powder: {count:30, grams:true, basis:'per serving · 30 servings per tub', rows:[
-      ['Creatine monohydrate',3000,5000,250,18], ['L-citrulline',2000,6000,250,24],
-      ['Taurine',1000,2000,100,14], ['Natural flavor',500,1500,100,55]
+    powder: {count:30, grams:true, basis:'per serving · 30 servings per tub', defaults:[
+      ['creatine',3000,5000,250,18], ['l-citrulline',2000,6000,250,24],
+      ['taurine',1000,2000,100,14], ['natural-flavor',500,1500,100,55]
     ]},
-    liquid: {count:1, grams:true, basis:'per 2 oz bottle', rows:[
-      ['Vegetable glycerin',15000,25000,1000,9], ['Ginger extract',2000,5000,250,90],
-      ['Lemon extract',1000,3000,250,110], ['Natural flavor',500,1500,100,65]
+    liquid: {count:1, grams:true, basis:'per 2 oz bottle', defaults:[
+      ['vegetable-glycerin',15000,25000,1000,9], ['ginger-extract',2000,5000,250,90],
+      ['lemon-extract',1000,3000,250,110], ['natural-flavor',500,1500,100,65]
     ]}
   };
   const mixes = {};
-  const cost = (recipe, amounts) => recipe.rows.reduce((sum,row,i) =>
-    sum + amounts[i] * recipe.count * row[4] / 1000000, 0);
-  const defaults = recipe => recipe.rows.map(row => row[1]);
-  const weight = (recipe, mg) => recipe.grams ? (mg / 1000) + ' g' : mg + ' mg';
+  const spec = row => ({id:row[0], mg:row[1], max:row[2], step:row[3], rate:row[4]});
+  const getMix = key => mixes[key] ||= recipes[key].defaults.map(spec);
+  const cost = (recipe, list) => list.reduce((sum,e) => sum + e.mg * recipe.count * e.rate / 1000000, 0);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const trim = v => String(Number(Number(v).toFixed(4)));
+  const weight = (recipe, mg) => !mg ? '0 mg' : mg < 1 ? trim(mg * 1000) + ' mcg' :
+    (recipe.grams && mg >= 1000 ? trim(mg / 1000) + ' g' : trim(mg) + ' mg');
   function showRecipe(){
-    const key = $('fmt').value;
-    const recipe = recipes[key];
-    const amounts = mixes[key] ||= defaults(recipe);
-    $('basis').textContent = 'Amounts ' + recipe.basis + '. Slide to zero to remove an ingredient.';
-    $('ingredients').innerHTML = recipe.rows.map(([name,,max,step,rate],i) =>
-      '<div class="mix-row"><label for="mix'+i+'">'+name+'<span aria-hidden="true" id="weight'+i+'"></span></label>'+
-      '<input type="range" id="mix'+i+'" min="0" max="'+max+'" step="'+step+'" value="'+amounts[i]+'">'+
-      '<small>$'+rate+'/kg · <span id="line'+i+'"></span> per unit</small></div>'
-    ).join('');
-    recipe.rows.forEach((row,i) => $('mix'+i).addEventListener('input',function(){
-      amounts[i] = Number(this.value);
-      render();
-    }));
+    const key = $('fmt').value, recipe = recipes[key], mix = getMix(key);
+    $('basis').textContent = 'Amounts ' + recipe.basis + '. Drag a slider or enter an exact weight. New ingredients start at zero.';
+    $('ingredients').innerHTML = mix.map((e,i) => {
+      const name = esc(LIB_BY_ID[e.id].name);
+      return '<div class="mix-row"><div class="mix-head"><label for="amount'+i+'">' + name + '</label>' +
+        '<span class="print-weight" id="weight'+i+'"></span>' +
+        '<div class="mix-amount"><input type="number" inputmode="decimal" id="amount'+i+'" min="0" step="any" value="'+e.mg+'" aria-label="'+name+' in milligrams"> mg</div>' +
+        '<button type="button" class="mix-del" data-del="'+i+'" aria-label="Remove '+name+'">&times;</button></div>' +
+        '<input type="range" id="mix'+i+'" aria-label="'+name+'" min="0" max="'+e.max+'" step="any" value="'+e.mg+'">' +
+        '<small>$' + e.rate + '/kg &middot; <span id="line'+i+'"></span></small></div>';
+    }).join('');
+    mix.forEach((e,i) => {
+      const slider = $('mix'+i), amount = $('amount'+i);
+      slider.max = Math.max(e.max,e.mg);
+      slider.value = e.mg;
+      slider.addEventListener('input', () => {
+        e.mg = Math.min(Number(slider.max), Number((Math.round(slider.value / e.step) * e.step).toFixed(6)));
+        slider.value = amount.value = e.mg;
+        render();
+      });
+      slider.addEventListener('keydown', event => {
+        if (!['ArrowLeft','ArrowDown','ArrowRight','ArrowUp'].includes(event.key)) return;
+        event.preventDefault();
+        const sign = ['ArrowLeft','ArrowDown'].includes(event.key) ? -1 : 1;
+        slider.value = Math.max(0, Math.min(Number(slider.max), e.mg + sign * e.step));
+        slider.dispatchEvent(new Event('input'));
+      });
+      amount.addEventListener('input', () => {
+        e.mg = Math.max(0, Math.min(1000000, Number(amount.value) || 0));
+        slider.max = Math.max(e.max, e.mg);
+        slider.value = e.mg;
+        if (amount.value !== '' && Number(amount.value) !== e.mg) amount.value = e.mg;
+        render();
+      });
+      amount.addEventListener('blur', () => {
+        amount.value = e.mg;
+      });
+    });
+    document.querySelectorAll('#ingredients .mix-del').forEach(b => {
+      b.addEventListener('click', () => {
+        mix.splice(Number(b.dataset.del), 1);
+        showRecipe();
+        render();
+        $('addIngredient').focus();
+      });
+    });
+    if (!$('ingredientPicker').hidden) populatePicker();
+  }
+  const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+  function populatePicker(){
+    const sel = $('ingredientSelect');
+    const have = new Set(getMix($('fmt').value).map(e => e.id));
+    const query = normalize($('ingredientSearch').value);
+    let html = '';
+    GROUPS.forEach(group => {
+      const opts = LIB.filter(it => it.group === group && normalize(it.name+' '+it.id+' '+group).includes(query))
+        .sort((a,b) => a.name.localeCompare(b.name,'en'));
+      if (!opts.length) return;
+      html += '<div class="group-name">' + esc(group) + '</div>' + opts.map(it => {
+        const status = have.has(it.id) ? 'In mix' : group === 'Oral care & topicals' ? 'Non-supplement' : '';
+        return '<button type="button" class="ingredient-option" data-item="'+it.id+'"'+(status?' disabled':'')+'><span>'+esc(it.name)+'</span><small>'+(status || '$'+it.rate+'/kg +')+'</small></button>';
+      }).join('');
+    });
+    sel.innerHTML = html || '<p class="hint">No matches. Try another ingredient or category.</p>';
+    sel.scrollTop = 0;
+  }
+  function setPicker(open){
+    $('ingredientPicker').hidden = !open;
+    $('addIngredient').setAttribute('aria-expanded', String(open));
+    $('addIngredient').textContent = open ? 'Close ingredients' : '+ ADD INGREDIENT';
+    if (open) {
+      $('ingredientSearch').value = '';
+      populatePicker();
+      $('ingredientSearch').focus();
+    }
+  }
+  function addItem(id){
+    const key = $('fmt').value, mix = getMix(key), item = LIB_BY_ID[id];
+    if (!item || item.group === 'Oral care & topicals' || mix.some(e => e.id === id)) return;
+    const original = recipes[key].defaults.find(row => row[0] === id);
+    const entry = original ? spec(original) : {...item};
+    entry.mg = 0;
+    mix.unshift(entry);
+    setPicker(false);
+    showRecipe();
+    render();
+    $('amount0').focus();
+    $('amount0').select();
   }
 
   var VOL = {500:1.22, 1000:1.00, 2500:0.86, 5000:0.76, 10000:0.68};
@@ -239,8 +487,8 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
     var units = s.units;
     // Split the old baseline instead of adding ingredients twice.
     const recipe = recipes[s.fmt];
-    const standard = cost(recipe, defaults(recipe));
-    const materialUnit = s.formula === 'custom' ? cost(recipe, mixes[s.fmt]) : standard;
+    const standard = cost(recipe, recipe.defaults.map(spec));
+    const materialUnit = s.formula === 'custom' ? cost(recipe, getMix(s.fmt)) : standard;
     const materials = materialUnit * units;
     var mfgUnit = (f.base - standard) * vf;
     var mfg = mfgUnit * units;
@@ -268,13 +516,18 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
     var r = calc(s);
     $('blend').hidden = s.formula === 'stock';
     const recipe = recipes[s.fmt];
-    recipe.rows.forEach((row,i) => {
-      const amount = mixes[s.fmt][i];
-      const label = weight(recipe,amount);
+    const mix = getMix(s.fmt);
+    mix.forEach((e,i) => {
+      const label = weight(recipe, e.mg);
       $('weight'+i).textContent = label;
-      $('mix'+i).setAttribute('aria-valuetext',label);
-      $('line'+i).textContent = money(amount * recipe.count * row[4] / 1000000);
+      $('mix'+i).setAttribute('aria-valuetext', label);
+      const lineCost = cost(recipe,[e]);
+      $('line'+i).textContent = (lineCost > 0 && lineCost < 0.01 ? '< $0.01' : money(lineCost)) + ' / unit, ' + money(lineCost * s.units) + ' per run';
     });
+    const totalMg = mix.reduce((sum,e) => sum + e.mg, 0);
+    $('emptyMix').hidden = totalMg > 0;
+    $('ingredientCount').textContent = mix.length + (mix.length === 1 ? ' ingredient' : ' ingredients');
+    $('mixWeight').textContent = weight(recipe, totalMg) + ' ' + recipe.basis.split(' \u00b7 ')[0];
     $('materialCost').textContent = money(r.materialUnit);
     $('repeatUnit').textContent = money(r.runOnly);
     $('repeatTotal').textContent = money0(r.run) + ' total';
@@ -340,8 +593,36 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
     });
     render();
   });
-  $('fmt').addEventListener('change', function(){ showRecipe(); render(); });
+  $('fmt').addEventListener('change', function(){ setPicker(false); showRecipe(); render(); });
   ['formula','label','retail'].forEach(function(id){ $(id).addEventListener('change', render); $(id).addEventListener('input', render); });
+  $('addIngredient').addEventListener('click', () => setPicker($('ingredientPicker').hidden));
+  $('ingredientSearch').addEventListener('input', populatePicker);
+  document.addEventListener('click', event => {
+    if (!$('ingredientPicker').hidden && !$('ingredientPicker').contains(event.target)
+        && event.target !== $('addIngredient') && event.target !== $('clearMix')) setPicker(false);
+  });
+  $('ingredientSelect').addEventListener('click', event => {
+    const button = event.target.closest('button[data-item]');
+    if (button && !button.disabled) addItem(button.dataset.item);
+  });
+  $('ingredientPicker').addEventListener('keydown', event => {
+    if (event.key === 'Escape') { setPicker(false); $('addIngredient').focus(); }
+    if (event.target === $('ingredientSearch') && ['ArrowDown','Enter'].includes(event.key)) {
+      event.preventDefault();
+      const first = $('ingredientSelect').querySelector('button:not(:disabled)');
+      if (first && event.key === 'Enter') addItem(first.dataset.item);
+      else if (first) first.focus();
+    }
+  });
+  $('clearMix').addEventListener('click', () => {
+    mixes[$('fmt').value] = [];
+    showRecipe(); render(); setPicker(true);
+  });
+  $('exampleMix').addEventListener('click', () => {
+    delete mixes[$('fmt').value];
+    setPicker(false); showRecipe(); render();
+  });
+  $('formula').addEventListener('change', () => setPicker(false));
   $('printBtn').addEventListener('click', function(){ window.print(); });
   $('resetBtn').addEventListener('click', function(){
     Object.keys(mixes).forEach(key => delete mixes[key]);
@@ -349,6 +630,7 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
     $('unitsRange').value='1000';
     document.querySelectorAll('.seg button[data-units]').forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset.units==='1000')); });
     document.querySelectorAll('.seg button[data-samples]').forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset.samples==='2')); });
+    setPicker(false);
     showRecipe();
     render();
   });
@@ -367,5 +649,5 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
 <path d="M41 57 50 54 59 57 50 65ZM41 76 50 72 59 76 50 81Z"/>
 </svg><span>CGS</span></a><nav><a href="/fulfillment/">Fulfillment</a><a href="/ownership/">Ownership</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav></div>
 <div class="row"><span>© 2026 CGS Partnership LLC</span><span>Production scenes are illustrative. Specifications and pricing are confirmed in writing.</span></div>
-</div></footer><script src="/assets/site.js?v=6" defer></script>
+</div></footer><script src="/assets/site.js?v=8" defer></script>
 </body></html>
