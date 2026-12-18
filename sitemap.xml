@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://typhoonformulas.com/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://typhoonformulas.com/process/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://typhoonformulas.com/calculator/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://typhoonformulas.com/services/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://typhoonformulas.com/fulfillment/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://typhoonformulas.com/about/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://typhoonformulas.com/contact/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://typhoonformulas.com/ownership/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://typhoonformulas.com/privacy/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://typhoonformulas.com/</loc></url>
+  <url><loc>https://typhoonformulas.com/process/</loc></url>
+  <url><loc>https://typhoonformulas.com/services/</loc></url>
+  <url><loc>https://typhoonformulas.com/about/</loc></url>
+  <url><loc>https://typhoonformulas.com/fulfillment/</loc></url>
+  <url><loc>https://typhoonformulas.com/contact/</loc></url>
+  <url><loc>https://typhoonformulas.com/privacy/</loc></url>
+  <url><loc>https://typhoonformulas.com/ownership/</loc></url>
+  <url><loc>https://typhoonformulas.com/calculator/</loc></url>
+  <url><loc>https://typhoonformulas.com/portfolio/</loc></url>
 </urlset>
