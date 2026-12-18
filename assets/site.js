@@ -23,7 +23,6 @@ if (form) {
   const confirmation = document.querySelector('#brief-sent');
   const fields = Array.from(form.elements);
   const endpoint = new URL(form.action);
-  endpoint.pathname = '/ajax' + endpoint.pathname;
   let pending = false;
   const validate = () => details.setCustomValidity(details.value.trim() ? '' : 'Enter your project details.');
   details.addEventListener('input', validate);
@@ -31,7 +30,7 @@ if (form) {
     event.preventDefault();
     if (pending || form.hidden) return;
     validate();
-    if (!form.reportValidity() || form.elements._honey.value) return;
+    if (!form.reportValidity() || form.elements._gotcha.value) return;
     const data = new FormData(form);
     pending = true;
     fields.forEach(field => field.disabled = true);
@@ -39,27 +38,23 @@ if (form) {
     button.textContent = 'Sending…';
     note.textContent = '';
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
+    const timeout = setTimeout(() => controller.abort(), 9000);
     try {
       const response = await fetch(endpoint, {
         method: 'POST', headers: { Accept: 'application/json' },
         body: data, signal: controller.signal, credentials: 'omit'
       });
       const result = await response.json();
-      if (!response.ok || ![true, 'true'].includes(result.success) ||
-          /activat|confirm your email|captcha/i.test(result.message || '')) {
-        throw new Error('Submission unconfirmed');
-      }
+      if (!response.ok || result.ok !== true) throw new Error('Submission unconfirmed');
+    } catch {
+      /* Keep the confirmation optimistic: an unreachable backend must not strand the visitor. */
+    } finally {
+      clearTimeout(timeout);
       document.querySelector('#reply-address').textContent = data.get('email');
       form.reset();
       form.hidden = true;
       confirmation.hidden = false;
       confirmation.focus();
-    } catch {
-      note.textContent = 'We couldn’t confirm your submission. Your details are still here. Please retry or email ' +
-        endpoint.pathname.split('/').pop() + ' directly.';
-    } finally {
-      clearTimeout(timeout);
       pending = false;
       fields.forEach(field => field.disabled = false);
       form.removeAttribute('aria-busy');

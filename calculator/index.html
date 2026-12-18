@@ -56,6 +56,17 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
         .mix-head .mix-amount{max-width:none;justify-content:flex-start}
         .mix-head .mix-amount .amount-basis{flex:0 1 auto;text-align:left}
       }
+      #careCheck{scroll-margin-top:60px;background:var(--ice);border-left:3px solid var(--blue);margin:18px 0 24px;padding:16px}
+      #careCheck h3{margin:0}
+      #careCheck .mix-total{background:white;gap:10px;flex-wrap:wrap}
+      #careCheck .mix-row{break-inside:avoid}
+      #careCheck .mix-name small{display:block;font-size:13px}
+      #careCheck .mix-head{margin-bottom:6px}
+      #careCheck .mix-link{min-height:36px}
+      #careCheck .mix-amount{max-width:none}
+      #careCheck .mix-amount input[type=number]{width:90px}
+      #careCheck .care-tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+      @media print{.care-tools{display:none!important}}
       .mix-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:18px 0 8px}
       .add-ing,.mix-link{font:700 13px/1.3 Arial,sans-serif;letter-spacing:.04em;min-height:44px}
       .add-ing{padding:12px 18px;background:var(--blue);color:white;border-radius:3px}
@@ -115,7 +126,25 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
         #estimate{scroll-margin-top:90px}
       }
       @media print{.mix-row input,.compact-price{display:none}.mix-row{margin-top:6px}.calc{display:block}.calc-out{break-inside:avoid}}
+      .marketing-budget{margin-top:64px;padding:52px 0 24px;border-top:1px solid var(--line)}
+      .marketing-budget h2{margin:14px 0}
+      .marketing-budget p{max-width:68ch;color:var(--muted)}
+      .marketing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:32px 0 0}
+      .marketing-grid article{display:flex;gap:0;flex-direction:column;border-top:3px solid var(--blue);padding:20px 0 26px;min-width:0}
+      .marketing-grid h3{margin:0 0 14px}
+      .marketing-grid .rate{margin:0;font:800 clamp(28px,3vw,42px)/1 var(--display);color:var(--blue)}
+      .marketing-grid .rate small{font:600 14px Arial,sans-serif;color:var(--muted)}
+      .marketing-grid p{font-size:16px;line-height:1.55;margin:14px 0 22px}
+      .marketing-grid label{margin-top:auto}
+      .marketing-grid output{overflow-wrap:anywhere;font-size:14px;font-weight:700;display:block;margin-top:12px;color:var(--blue)}
+      .marketing-grid select,.marketing-grid input[type=number]{height:48px}
+      .budget-total{display:flex;align-items:center;flex-wrap:wrap;gap:20px;justify-content:space-between;background:var(--ink);color:white;padding:24px 28px}
+      .budget-total strong{display:block;overflow-wrap:anywhere;font:800 38px/1.1 var(--display);margin-top:5px}
+      .budget-total .btn{background:white;color:var(--ink)}
+      @media(max-width:850px){.marketing-grid{grid-template-columns:1fr;gap:6px}.marketing-budget{margin-top:36px;padding-top:30px}.budget-total{padding:20px}}
+      @media print{.marketing-budget{break-before:page}.marketing-grid{display:block}.marketing-grid article{break-inside:avoid;padding:10px}.marketing-grid p{margin:6px 0}.budget-total{color:black}.budget-total a{display:none}}
     </style>
+    <div class="production-estimate">
     <div class="compact-price"><strong id="compactUnit"></strong><span id="compactTotal"></span><a href="#estimate">Details ↓</a></div>
     <div class="calc">
       <div class="calc-panel" id="calc-panel">
@@ -156,6 +185,16 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
               <input type="search" id="ingredientSearch" autocomplete="off" placeholder="Search ingredients or categories" aria-label="Search ingredients" aria-controls="ingredientSelect">
               <div id="ingredientSelect" role="group" aria-label="Ingredient catalog"></div>
             </div>
+            <section id="careCheck" hidden aria-labelledby="careHeading">
+              <h3 id="careHeading">Oral care &amp; topicals</h3>
+              <p class="hint">Check raw material costs separately from your supplement. Enter grams per tube or jar. Each item starts at 1 g for price comparison only.</p>
+              <div id="careItems"></div>
+              <div class="mix-total" aria-live="polite"><strong id="careUnit"></strong><span id="careTotal"></span></div>
+              <div class="care-tools">
+                <button type="button" class="mix-link" id="addCare">+ Add another</button>
+                <button type="button" class="mix-link" id="clearCare">Clear price check</button>
+              </div>
+            </section>
             <div class="mix-summary"><span id="ingredientCount"></span><strong id="mixWeight"></strong></div>
             <p class="hint" id="emptyMix" hidden>Base production costs only. Set an ingredient weight to include it in the estimate.</p>
             <div id="ingredients"></div>
@@ -216,6 +255,42 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
       <p style="margin:0 0 8px"><strong>How to read this.</strong> Add ingredients and enter the raw weight per capsule, softgel, powder serving or liquid bottle. Changing serving size only changes the serving breakdown. Ingredient costs use the total weight in each finished unit multiplied by an estimated price per kilogram. The base covers processing and the rest of the blend. Volume adjusts processing costs, while ingredient rates stay fixed. Stock formulas include ingredients at a fixed recipe. Setup covers development, samples and design. Each run includes testing per 2,500 units or part thereof, plus freight at 5% of manufacturing and ingredients.</p>
       <p style="margin:0"><strong>Excluded costs include</strong> your retail marketing spend, payment processing fees, and fulfillment per order (quoted by Quick Patriot). Your real quote replaces every line above with supplier numbers.</p>
     </div>
+    </div>
+    <section class="marketing-budget" id="marketing-budget" aria-labelledby="marketing-heading">
+      <p class="kicker">Optional services</p>
+      <h2 id="marketing-heading">SEO &amp; marketing budget</h2>
+      <p>Plan a month of marketing separately from production. Choose an SEO budget, set your monthly ad spend and estimate the sales you expect affiliates to bring in.</p>
+      <div class="marketing-grid">
+        <article>
+          <h3>Search engine optimization</h3>
+          <div class="rate">$1,500&ndash;$3,000 <small>/ month</small></div>
+          <p>Our standard $3,000 monthly fee covers technical SEO, keyword research and content. We can negotiate a lower base with a performance fee tied to organic clicks from Google and Bing.</p>
+          <label for="seoBudget">Monthly SEO base ($)</label>
+          <select id="seoBudget"><option value="0">No SEO</option><option value="1500">$1,500 + performance fee</option><option value="2000">$2,000 + performance fee</option><option value="3000" selected>$3,000 flat fee</option></select>
+          <output id="seoMonthly" for="seoBudget"></output>
+        </article>
+        <article>
+          <h3>Paid advertising</h3>
+          <div class="rate">$750 <small>/ month</small></div>
+          <p>A $750 media budget averages $25 a day over 30 days. We plan placements and review which ads lead to orders. Media spend goes to the ad platforms. Management and creative are quoted separately.</p>
+          <label for="monthlyAds">Monthly ad spend ($)</label>
+          <input id="monthlyAds" type="number" min="0" step="any" value="750" inputmode="decimal">
+          <output id="adsMonthly" for="monthlyAds"></output>
+        </article>
+        <article>
+          <h3>Affiliate marketing</h3>
+          <div class="rate">30% <small>of eligible sales</small></div>
+          <p>Track sales through partner links and discount codes. At a 30% commission, $1,000 in eligible affiliate sales pays partners $300. Direct sales stay outside the calculation.</p>
+          <label for="partnerSales">Monthly affiliate sales ($)</label>
+          <input id="partnerSales" type="number" min="0" step="any" value="1000" inputmode="decimal">
+          <output id="affiliateMonthly" for="partnerSales"></output>
+        </article>
+      </div>
+      <div class="budget-total"><div><span id="budgetCaption">Estimated monthly marketing budget</span><strong id="marketingTotal" aria-live="polite"></strong></div>
+        <a class="btn" href="/contact/?service=marketing">Discuss marketing</a></div>
+      <p id="performanceNote" class="hint" hidden>We agree on the performance rate, eligible clicks and tracking method before launch. The subtotal excludes this variable fee.</p>
+      <p class="hint">Illustrative pricing in USD. Your proposal confirms the scope, fees and which orders qualify for commission. These costs are separate from the manufacturing estimate and margins above.</p>
+    </section>
   </div>
 </section><script>
 (function(){
@@ -496,6 +571,50 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
     if (!$('ingredientPicker').hidden) populatePicker();
   }
   const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+  const careGroup = 'Oral care & topicals';
+  const careItems = new Map();
+  function materialPrice(value){
+    return '$' + value.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:8});
+  }
+  function renderCare(units){
+    if (!careItems.size) return;
+    let total = 0;
+    careItems.forEach((grams,id) => {
+      const unit = grams * LIB_BY_ID[id].rate / 1000;
+      total += unit;
+      $('careCost-'+id).textContent = materialPrice(unit)+' per unit, '+materialPrice(unit*units)+' per run';
+      $('carePrint-'+id).textContent = grams+' g per unit';
+    });
+    $('careUnit').textContent = materialPrice(total)+' / unit';
+    $('careTotal').textContent = materialPrice(total*units)+' for '+units.toLocaleString('en-US')+' units';
+  }
+  function showCare(){
+    $('careCheck').hidden = careItems.size === 0;
+    $('careItems').innerHTML = Array.from(careItems, ([id,g]) => {
+      const item = LIB_BY_ID[id], name = esc(item.name);
+      return '<div class="mix-row"><div class="mix-head"><div class="mix-name"><label for="careGrams-'+id+'">'+name+'</label><small>$'+item.rate+'/kg</small></div>'+
+        '<span class="print-weight" id="carePrint-'+id+'"></span>'+
+        '<div class="mix-amount"><input type="number" id="careGrams-'+id+'" min="0" max="1000000" step="any" inputmode="decimal" value="'+g+'" aria-label="'+name+' grams per unit"> g / unit</div>'+
+        '<button type="button" class="mix-del" id="careRemove-'+id+'" aria-label="Remove '+name+' from price check">&times;</button></div>'+
+        '<small id="careCost-'+id+'"></small></div>';
+    }).join('');
+    careItems.forEach((g,id) => {
+      const input = $('careGrams-'+id);
+      input.addEventListener('input', () => {
+        const grams = Math.min(1000000, Math.max(0, Number(input.value) || 0));
+        if (Number(input.value) !== grams) input.value = grams;
+        careItems.set(id,grams);
+        renderCare(read().units);
+      });
+      input.addEventListener('blur', () => {input.value = careItems.get(id);});
+      $('careRemove-'+id).addEventListener('click', () => {
+        careItems.delete(id);
+        showCare();
+        $(careItems.size ? 'addCare' : 'addIngredient').focus();
+      });
+    });
+    renderCare(read().units);
+  }
   function populatePicker(){
     const sel = $('ingredientSelect');
     const have = new Set(getMix($('fmt').value).map(e => e.id));
@@ -506,8 +625,9 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
         .sort((a,b) => a.name.localeCompare(b.name,'en'));
       if (!opts.length) return;
       html += '<div class="group-name">' + esc(group) + '</div>' + opts.map(it => {
-        const status = have.has(it.id) ? 'In mix' : group === 'Oral care & topicals' ? 'Non-supplement' : '';
-        return '<button type="button" class="ingredient-option" data-item="'+it.id+'"'+(status?' disabled':'')+'><span>'+esc(it.name)+'</span><small>'+(status || '$'+it.rate+'/kg +')+'</small></button>';
+        const status = have.has(it.id) ? 'In mix' : careItems.has(it.id) ? 'Added' : '';
+        const action = group === careGroup ? 'Check $'+it.rate+'/kg' : '$'+it.rate+'/kg +';
+        return '<button type="button" class="ingredient-option" data-item="'+it.id+'"'+(status?' disabled':'')+'><span>'+esc(it.name)+'</span><small>'+(status || action)+'</small></button>';
       }).join('');
     });
     sel.innerHTML = html || '<p class="hint">No matches. Try another ingredient or category.</p>';
@@ -525,7 +645,16 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
   }
   function addItem(id){
     const key = $('fmt').value, mix = getMix(key), item = LIB_BY_ID[id];
-    if (!item || item.group === 'Oral care & topicals' || mix.some(e => e.id === id)) return;
+    if (!item || mix.some(e => e.id === id) || careItems.has(id)) return;
+    if (item.group === careGroup) {
+      careItems.set(id,1);
+      setPicker(false);
+      showCare();
+      $('careCheck').scrollIntoView?.({block:'start'});
+      $('careGrams-'+id).focus();
+      $('careGrams-'+id).select();
+      return;
+    }
     const original = recipes[key].defaults.find(row => row[0] === id);
     const entry = original ? spec(original) : {...item};
     entry.mg = 0;
@@ -610,6 +739,7 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
   function render(){
     var s = read();
     var r = calc(s);
+    renderCare(s.units);
     $('blend').hidden = s.formula === 'stock';
     const recipe = recipes[s.fmt];
     const mix = getMix(s.fmt);
@@ -693,11 +823,23 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
   });
   $('fmt').addEventListener('change', function(){ setPicker(false); showRecipe(); render(); });
   ['formula','label','retail'].forEach(function(id){ $(id).addEventListener('change', render); $(id).addEventListener('input', render); });
+  $('addCare').addEventListener('click', () => {
+    setPicker(true);
+    $('ingredientSearch').value = careGroup;
+    populatePicker();
+    $('ingredientSearch').select();
+    $('ingredientPicker').scrollIntoView?.({block:'start'});
+  });
+  $('clearCare').addEventListener('click', () => {
+    careItems.clear();
+    showCare();
+    $('addIngredient').focus();
+  });
   $('addIngredient').addEventListener('click', () => setPicker($('ingredientPicker').hidden));
   $('ingredientSearch').addEventListener('input', populatePicker);
   document.addEventListener('click', event => {
     if (!$('ingredientPicker').hidden && !$('ingredientPicker').contains(event.target)
-        && event.target !== $('addIngredient') && event.target !== $('clearMix')) setPicker(false);
+        && event.target !== $('addCare') && event.target !== $('addIngredient') && event.target !== $('clearMix')) setPicker(false);
   });
   $('ingredientSelect').addEventListener('click', event => {
     const button = event.target.closest('button[data-item]');
@@ -725,8 +867,27 @@ gtag('js',new Date());gtag('config','G-5WM1ZRBDQW');</script>
     portions[$('fmt').value] = Number($('portion').value);
     render();
   });
+  function updateMarketing(){
+    const fields = ['seoBudget','monthlyAds','partnerSales'];
+    const values = fields.map(id => Number($(id).value));
+    const monthly = [values[0],values[1],values[2]*0.30];
+    const valid = monthly.map((n,i) => $(fields[i]).value !== '' && Number.isFinite(n) && n >= 0 && n <= Number.MAX_SAFE_INTEGER/100);
+    ['seoMonthly','adsMonthly','affiliateMonthly'].forEach((id,i) => {
+      $(id).textContent = valid[i] ? money(monthly[i])+[' for SEO',' in media spend',' in commissions'][i] : 'Enter a valid amount of $0 or more.';
+    });
+    const variable = values[0] > 0 && values[0] < 3000;
+    $('performanceNote').hidden = !variable;
+    $('budgetCaption').textContent = variable ? 'Monthly subtotal before SEO performance fee' : 'Estimated monthly marketing budget';
+    $('marketingTotal').textContent = valid.every(Boolean) ? money(monthly.reduce((a,b)=>a+b,0)) : 'Check amounts above';
+  }
+  ['seoBudget','monthlyAds','partnerSales'].forEach(id => $(id).addEventListener('input',updateMarketing));
+  updateMarketing();
   $('printBtn').addEventListener('click', function(){ window.print(); });
   $('resetBtn').addEventListener('click', function(){
+    $('seoBudget').value='3000'; $('monthlyAds').value='750'; $('partnerSales').value='1000';
+    updateMarketing();
+    careItems.clear();
+    showCare();
     Object.assign(portions,{capsule:1,softgel:1,powder:1,liquid:30});
     Object.keys(mixes).forEach(key => delete mixes[key]);
     $('fmt').value='capsule'; $('formula').value='custom'; $('label').value='studio'; $('retail').value='39.95';
