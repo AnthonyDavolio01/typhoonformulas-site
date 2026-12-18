@@ -153,6 +153,14 @@ figure{margin:0;border:1px solid var(--line);border-radius:6px;padding:22px}
 figure img{width:100%;height:clamp(200px,19vw,290px);object-fit:contain;display:block}
 figcaption{font-weight:bold;font-size:19px;line-height:1.25;letter-spacing:-.025em;border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
 figcaption small{display:block;color:var(--muted);font-weight:400;font-size:14px;margin-top:6px}
+.gallery figure a{display:block}
+.gallery figure a img{transition:opacity .18s}
+.gallery figure a:hover img,.gallery figure a:focus-visible img{opacity:.72}
+.brand-title{font-size:clamp(28px,3vw,42px);letter-spacing:-.045em;line-height:1.05;margin:0}
+.brand-dek{max-width:72ch;margin-top:12px}
+.brand-head{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;margin-bottom:26px}
+.brand-head .brand-dek{margin-bottom:16px}
+.brand-head img{width:100%;height:auto;border-radius:8px;display:block}
 .web{grid-template-columns:1fr 1fr}
 .web a{text-decoration:none;color:inherit;min-width:0;container-type:inline-size}
 .web .link{font-size:24px}
@@ -177,6 +185,7 @@ figure{padding:10px}
 figure img{height:38vw}
 figcaption{font-size:15px}
 figcaption small{font-size:12px}
+.brand-head{grid-template-columns:1fr;gap:18px;margin-bottom:18px}
 .work .actions{gap:14px}
 .work .actions a{padding:0}
 }

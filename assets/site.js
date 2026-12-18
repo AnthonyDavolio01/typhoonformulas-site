@@ -51,3 +51,72 @@ if (form) {
 if (/^\/process\/?$/i.test(location.pathname) && location.pathname !== '/process/') {
   location.replace('/process/' + location.search + location.hash);
 }
+
+const carousel = document.querySelector('.showcase');
+if (carousel) {
+  const tabs = [...carousel.querySelectorAll('.rail button')];
+  const slides = [...carousel.querySelectorAll('.slide')];
+  const [prev,next] = carousel.querySelectorAll('.controls button');
+  const counter = carousel.querySelector('.controls span');
+  const stage = carousel.querySelector('.stage');
+  let active = 0;
+  function show(index, focus = false) {
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide,i) => {
+      slide.hidden = i !== active;
+      tabs[i].setAttribute('aria-pressed', String(i === active));
+    });
+    counter.textContent = String(active + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+    const tab = tabs[active];
+    if (focus) tab.focus({preventScroll:true});
+    const list = tab.parentElement;
+    list.scrollLeft += tab.getBoundingClientRect().left - list.getBoundingClientRect().left - (list.clientWidth - tab.offsetWidth) / 2;
+  }
+  tabs.forEach((tab,i) => tab.onclick = () => show(i));
+  prev.onclick = () => show(active - 1);
+  next.onclick = () => show(active + 1);
+  carousel.onkeydown = e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      show(active + (e.key === 'ArrowLeft' ? -1 : 1), true);
+    }
+  };
+  let touch;
+  stage.ontouchstart = e => { touch = e.touches.length === 1 ? e.touches[0] : null; };
+  stage.ontouchend = e => {
+    if (!touch) return;
+    const dx = touch.clientX - e.changedTouches[0].clientX;
+    const dy = touch.clientY - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > Math.max(48,Math.abs(dy)*1.5)) show(active + Math.sign(dx));
+    touch = null;
+  };
+}
+const filters = document.querySelectorAll('.filters button');
+filters.forEach(button => {
+  button.onclick = () => {
+    filters.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+    document.querySelectorAll('.catalog figure').forEach(item => {
+      item.hidden = button.value !== 'All' && item.dataset.category !== button.value;
+    });
+    document.querySelectorAll('#catalog .brand-block').forEach(section => {
+      section.hidden = !section.querySelector('figure:not([hidden])');
+    });
+  };
+});
+document.querySelectorAll('#catalog .brand-block').forEach(section => {
+  document.querySelectorAll('a[href="#' + section.id + '"]').forEach(link => {
+    link.onclick = () => filters[0].click();
+  });
+});
+document.querySelectorAll('img[src^="https://jonescbd.com/"]').forEach(img => {
+  img.onerror = () => {
+    img.classList.add('failed');
+    if (!img.parentElement.querySelector('span')) img.parentElement.textContent = 'Jones CBD';
+  };
+  if (img.complete && !img.naturalWidth) img.onerror();
+});
+if (form) {
+  const type = new URLSearchParams(location.search).get('service');
+  const index = {manufacturing:0,research:1,commerce:2,marketing:3,seo:3,shipping:4,fulfillment:4,support:5};
+  if (Object.hasOwn(index,type)) form.elements.service.selectedIndex = index[type];
+}
